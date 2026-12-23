@@ -3,14 +3,14 @@
   <defs>
     <!-- Background gradient -->
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%"   stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#141b2d"/>
+      <stop offset="0%"   stop-color="#1B1B1B"/>
+      <stop offset="100%" stop-color="#282828"/>
     </linearGradient>
-    <!-- Top accent bar gradient (ShanuFx brand) -->
+    <!-- Top accent bar gradient (STX brand) -->
     <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%"   stop-color="#7aa2f7"/>
-      <stop offset="50%"  stop-color="#bb9af7"/>
-      <stop offset="100%" stop-color="#7dcfff"/>
+      <stop offset="0%"   stop-color="#FF922B"/>
+      <stop offset="50%"  stop-color="#FFD8A8"/>
+      <stop offset="100%" stop-color="#FFD8A8"/>
     </linearGradient>
     <!-- Clip paths (always defined even if not used) -->
     <clipPath id="avatarClip"><circle cx="52" cy="52" r="32"/></clipPath>
@@ -19,21 +19,21 @@
   </defs>
 
   <!-- Card background + border -->
-  <rect width="500" height="108" rx="16" fill="url(#bgGrad)" stroke="#1e2640" stroke-width="1.5"/>
+  <rect width="500" height="108" rx="16" fill="url(#bgGrad)" stroke="#3A3E45" stroke-width="1.5"/>
   <!-- Top gradient accent bar -->
   <rect width="500" height="3" rx="1.5" fill="url(#topBar)"/>
 
   <!-- Avatar ring -->
-  <circle cx="52" cy="52" r="35" fill="#1a2240" stroke="#262f52" stroke-width="1"/>
+  <circle cx="52" cy="52" r="35" fill="#282828" stroke="#3A3E45" stroke-width="1"/>
   <image href="data:image/png;base64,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" x="20" y="20" width="64" height="64" clip-path="url(#avatarClip)"/>
 
   <!-- Status dot (white ring mask + colored dot) -->
-  <circle cx="76" cy="76" r="10" fill="#0d1117"/>
+  <circle cx="76" cy="76" r="10" fill="#1B1B1B"/>
   <circle cx="76" cy="76" r="8"  fill="#747F8D"/>
 
   <!-- Username -->
   <text x="96" y="46" font-family="'Segoe UI',Arial,sans-serif" font-size="17"
-        font-weight="700" fill="#e0e6ff">shanudatirosh</text>
+        font-weight="700" fill="#F8F9FA">shanudatirosh</text>
 
   <!-- Status pill -->
   <rect x="96" y="52" width="80" height="19" rx="9.5" fill="#747F8D" fill-opacity="0.13"/>
@@ -49,5 +49,5 @@
 
   <!-- Footer brand watermark -->
   <text x="250" y="99" font-family="'Segoe UI',Arial,sans-serif" font-size="9"
-        fill="#252f50" text-anchor="middle">ShanuFx · Powered by Lanyard</text>
+        fill="#9A9FA8" text-anchor="middle">STX Enterprises · Powered by Lanyard</text>
 </svg>
