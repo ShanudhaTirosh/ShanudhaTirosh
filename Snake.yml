@@ -26,9 +26,8 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           # Define the output files and their configurations
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
-            dist/ocean.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
+            dist/github-snake.svg?color_snake=#D9480F&color_dots=#EBEDF0,#FFD8A8,#FFB366,#FF922B,#D9480F
+            dist/github-snake-dark.svg?color_snake=#FFD8A8&color_dots=#282828,#6B2C10,#D9480F,#FF922B,#FFD8A8
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # Step 3: Deploy the generated files to the 'output' branch

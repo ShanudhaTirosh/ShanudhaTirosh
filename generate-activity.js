@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * ShanuFx Discord Activity Card Generator
+ * STX Enterprises Discord Activity Card Generator
  * ─────────────────────────────────────────
  * Fetches Discord presence via Lanyard API, correctly resolves
  * Discord CDN app-asset URLs (fixing the "?" icon bug in lanyard.cnrad.dev),
@@ -24,7 +24,7 @@ function httpGet(url, depth = 0) {
   return new Promise((resolve, reject) => {
     const lib = url.startsWith('https') ? https : http;
     const req = lib.get(url, {
-      headers: { 'User-Agent': 'ShanuFx-Activity-Generator/2.0' },
+      headers: { 'User-Agent': 'STX-Activity-Generator/2.0' },
     }, res => {
       // Follow redirects (Discord CDN / media proxy uses these)
       if (res.statusCode >= 301 && res.statusCode <= 308 && res.headers.location) {
@@ -186,13 +186,13 @@ function buildSVG(presence, imgs) {
   // ── Avatar element ────────────────────────────────────────────────────────
   const avatarEl = imgs.avatar
     ? `<image href="${imgs.avatar}" x="20" y="20" width="64" height="64" clip-path="url(#avatarClip)"/>`
-    : `<rect x="20" y="20" width="64" height="64" rx="32" fill="#1e2640"/>
+    : `<rect x="20" y="20" width="64" height="64" rx="32" fill="#3A3E45"/>
        <text x="52" y="62" font-family="'Segoe UI',Arial,sans-serif" font-size="28"
-             fill="#7aa2f7" text-anchor="middle">${usr[0]?.toUpperCase() ?? 'S'}</text>`;
+             fill="#FF922B" text-anchor="middle">${usr[0]?.toUpperCase() ?? 'S'}</text>`;
 
   // ── Custom status text ────────────────────────────────────────────────────
   const customStatusEl = customStatus?.state
-    ? `<text x="96" y="89" font-family="'Segoe UI',Arial,sans-serif" font-size="11" fill="#5c6a99"
+    ? `<text x="96" y="89" font-family="'Segoe UI',Arial,sans-serif" font-size="11" fill="#B4B8BF"
             dominant-baseline="middle">${X(clip(customStatus.state, 52))}</text>`
     : '';
 
@@ -210,13 +210,13 @@ function buildSVG(presence, imgs) {
     // Large image (app icon)
     const largeEl = imgs.large
       ? `<image href="${imgs.large}" x="24" y="138" width="64" height="64" clip-path="url(#largeClip)"/>`
-      : `<rect x="24" y="138" width="64" height="64" rx="10" fill="#1e2640"/>
+      : `<rect x="24" y="138" width="64" height="64" rx="10" fill="#3A3E45"/>
          <text x="56" y="178" font-family="'Segoe UI',Arial,sans-serif" font-size="26"
-               fill="#7aa2f7" text-anchor="middle">${X(name?.[0] ?? '?')}</text>`;
+               fill="#FF922B" text-anchor="middle">${X(name?.[0] ?? '?')}</text>`;
 
     // Small image badge (bottom-right of large icon)
     const smallEl = imgs.small
-      ? `<circle cx="82" cy="196" r="11" fill="#0d1117"/>
+      ? `<circle cx="82" cy="196" r="11" fill="#1B1B1B"/>
          <image href="${imgs.small}" x="73" y="187" width="18" height="18" clip-path="url(#smallClip)"/>`
       : '';
 
@@ -224,18 +224,18 @@ function buildSVG(presence, imgs) {
     let ty = 156;
     const textLines = [
       `<text x="100" y="${ty}" font-family="'Segoe UI',Arial,sans-serif" font-size="14"
-             font-weight="700" fill="#e0e6ff">${actName}</text>`,
+             font-weight="700" fill="#F8F9FA">${actName}</text>`,
     ];
-    if (detText) { ty += 20; textLines.push(`<text x="100" y="${ty}" font-family="'Segoe UI',Arial,sans-serif" font-size="11.5" fill="#8892b0">${detText}</text>`); }
-    if (staText) { ty += 17; textLines.push(`<text x="100" y="${ty}" font-family="'Segoe UI',Arial,sans-serif" font-size="11.5" fill="#8892b0">${staText}</text>`); }
-    if (timeText){ ty += 18; textLines.push(`<text x="100" y="${ty}" font-family="'Segoe UI',Arial,sans-serif" font-size="11"   fill="#4a5a80">${timeText}</text>`); }
+    if (detText) { ty += 20; textLines.push(`<text x="100" y="${ty}" font-family="'Segoe UI',Arial,sans-serif" font-size="11.5" fill="#B4B8BF">${detText}</text>`); }
+    if (staText) { ty += 17; textLines.push(`<text x="100" y="${ty}" font-family="'Segoe UI',Arial,sans-serif" font-size="11.5" fill="#B4B8BF">${staText}</text>`); }
+    if (timeText){ ty += 18; textLines.push(`<text x="100" y="${ty}" font-family="'Segoe UI',Arial,sans-serif" font-size="11"   fill="#9A9FA8">${timeText}</text>`); }
 
     activitySection = `
   <!-- ─ Divider ─ -->
-  <line x1="20" y1="110" x2="480" y2="110" stroke="#1a2345" stroke-width="1"/>
+  <line x1="20" y1="110" x2="480" y2="110" stroke="#3A3E45" stroke-width="1"/>
   <!-- Activity type label -->
   <text x="24" y="129" font-family="'Segoe UI',Arial,sans-serif" font-size="10"
-        font-weight="700" letter-spacing="1.5" fill="#7aa2f7">${typeLabel}</text>
+        font-weight="700" letter-spacing="1.5" fill="#FF922B">${typeLabel}</text>
   <!-- App icon (large) -->
   ${largeEl}
   <!-- Badge icon (small) -->
@@ -250,14 +250,14 @@ function buildSVG(presence, imgs) {
   <defs>
     <!-- Background gradient -->
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%"   stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#141b2d"/>
+      <stop offset="0%"   stop-color="#1B1B1B"/>
+      <stop offset="100%" stop-color="#282828"/>
     </linearGradient>
-    <!-- Top accent bar gradient (ShanuFx brand) -->
+    <!-- Top accent bar gradient (STX brand) -->
     <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%"   stop-color="#7aa2f7"/>
-      <stop offset="50%"  stop-color="#bb9af7"/>
-      <stop offset="100%" stop-color="#7dcfff"/>
+      <stop offset="0%"   stop-color="#FF922B"/>
+      <stop offset="50%"  stop-color="#FFD8A8"/>
+      <stop offset="100%" stop-color="#FFD8A8"/>
     </linearGradient>
     <!-- Clip paths (always defined even if not used) -->
     <clipPath id="avatarClip"><circle cx="52" cy="52" r="32"/></clipPath>
@@ -266,21 +266,21 @@ function buildSVG(presence, imgs) {
   </defs>
 
   <!-- Card background + border -->
-  <rect width="500" height="${SVG_H}" rx="16" fill="url(#bgGrad)" stroke="#1e2640" stroke-width="1.5"/>
+  <rect width="500" height="${SVG_H}" rx="16" fill="url(#bgGrad)" stroke="#3A3E45" stroke-width="1.5"/>
   <!-- Top gradient accent bar -->
   <rect width="500" height="3" rx="1.5" fill="url(#topBar)"/>
 
   <!-- Avatar ring -->
-  <circle cx="52" cy="52" r="35" fill="#1a2240" stroke="#262f52" stroke-width="1"/>
+  <circle cx="52" cy="52" r="35" fill="#282828" stroke="#3A3E45" stroke-width="1"/>
   ${avatarEl}
 
   <!-- Status dot (white ring mask + colored dot) -->
-  <circle cx="76" cy="76" r="10" fill="#0d1117"/>
+  <circle cx="76" cy="76" r="10" fill="#1B1B1B"/>
   <circle cx="76" cy="76" r="8"  fill="${sc}"/>
 
   <!-- Username -->
   <text x="96" y="46" font-family="'Segoe UI',Arial,sans-serif" font-size="17"
-        font-weight="700" fill="#e0e6ff">${usr}</text>
+        font-weight="700" fill="#F8F9FA">${usr}</text>
 
   <!-- Status pill -->
   <rect x="96" y="52" width="80" height="19" rx="9.5" fill="${sc}" fill-opacity="0.13"/>
@@ -296,14 +296,14 @@ function buildSVG(presence, imgs) {
 
   <!-- Footer brand watermark -->
   <text x="250" y="${SVG_H - 9}" font-family="'Segoe UI',Arial,sans-serif" font-size="9"
-        fill="#252f50" text-anchor="middle">ShanuFx · Powered by Lanyard</text>
+        fill="#9A9FA8" text-anchor="middle">STX Enterprises · Powered by Lanyard</text>
 </svg>`;
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
-  console.log('\n⚡ ShanuFx Discord Activity Generator');
+  console.log('\n⚡ STX Enterprises Discord Activity Generator');
   console.log('─'.repeat(44));
   console.log(`📡 Discord ID : ${DISCORD_ID}`);
 
